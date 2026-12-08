@@ -1,0 +1,5 @@
+- insert:
+    - id: wechat-chatter
+      name: dsh-wechat-chatter
+      disabled: !!js "[...ctx.loader.entries()].some((e) => e.options.name === 'dsh-wechat-chatter' && e.options.id !== 'wechat-chatter' && !e.disabled)"
+      config: {}

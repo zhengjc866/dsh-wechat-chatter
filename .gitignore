@@ -1,0 +1,10 @@
+node_modules/
+*.tgz
+*.log
+.DS_Store
+.wechat-chatter-data/
+.wechat-selkies.netrc
+settings.json
+state.json
+usage.json
+chats/

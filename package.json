@@ -1,0 +1,58 @@
+{
+  "name": "dsh-wechat-chatter",
+  "version": "1.12.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Human-like WeChat group & private chat plugin for DeepSeek Harness over WeChat Selkies Pelorus API.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhengjc866/dsh-wechat-chatter.git"
+  },
+  "homepage": "https://github.com/zhengjc866/dsh-wechat-chatter#readme",
+  "bugs": {
+    "url": "https://github.com/zhengjc866/dsh-wechat-chatter/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "wechat",
+    "wechat-selkies",
+    "chatbot",
+    "vertex-ai"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check src/defaults.js && node --check src/chat-engine.js && node --check src/wechat-client.js && node --check src/humanizer.js && node --check src/prompt-builder.js && node --check src/memory.js && node --check src/sender-attribution.js && node --check src/timezone.js && node --check src/usage-ledger.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README_en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}
